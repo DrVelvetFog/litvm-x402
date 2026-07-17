@@ -1,6 +1,8 @@
 # litvm-x402 — the first x402 payment on Litecoin
 
-On **July 17, 2026**, an [x402](https://github.com/coinbase/x402) payment settled on **LitVM LiteForge** (`eip155:4441`), Litecoin's EVM testnet — as far as we can tell, the first x402 payment in the Litecoin ecosystem (a search of coinbase/x402 issues, PRs, and code for litecoin/LTC/LitVM returned zero results that day).
+On **July 17, 2026**, an [x402](https://github.com/coinbase/x402) payment settled on **LitVM LiteForge** (`eip155:4441`), Litecoin's EVM testnet — as far as we can tell, the first x402 payment in the Litecoin ecosystem (a search of coinbase/x402 issues, PRs, and code for litecoin/LTC/LitVM returned zero results that day, and a web sweep found no prior x402 work on any Litecoin chain).
+
+One part is verifiable on-chain rather than a search claim: the canonical x402 proxy contracts did not exist on LiteForge before this deployment, and [the exact proxy's transaction history](https://liteforge.explorer.caldera.xyz/address/0x402085c248EeA27D92E8b30b2C58ed07f9E20001) begins with this settlement — so this is provably the first payment through the canonical x402 contracts on a Litecoin chain.
 
 **Settlement transaction:**
 [`0x50a0a16d3d6cea1acac757a2e13e01eeab00c8d08aecf16659875c51843a5a9f`](https://liteforge.explorer.caldera.xyz/tx/0x50a0a16d3d6cea1acac757a2e13e01eeab00c8d08aecf16659875c51843a5a9f)
