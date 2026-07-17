@@ -1,0 +1,10 @@
+{
+  "name": "litvm-x402-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "First x402 payment on Litecoin (LitVM LiteForge testnet) — Permit2 exact scheme proof",
+  "type": "module",
+  "dependencies": {
+    "viem": "^2.55.2"
+  }
+}

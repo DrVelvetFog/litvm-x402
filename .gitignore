@@ -1,0 +1,11 @@
+# NEVER commit wallet key material (throwaway testnet keys, but hygiene is hygiene)
+.dev-wallet.json
+.payer-wallet.json
+.merchant-wallet.json
+*-wallet.json
+
+# internal working notes — not part of the public artifact
+LITVM.md
+
+node_modules/
+.DS_Store
