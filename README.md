@@ -43,6 +43,6 @@ Full transaction-level detail in [PROOF.md](PROOF.md).
 
 ## Author
 
-Tony Jagodka ([@DrVelvetFog](https://github.com/DrVelvetFog)) — also maintainer of [sui-x402](https://github.com/DrVelvetFog/sui-x402), the first non-EVM x402 facilitator (Sui mainnet, non-custodial, zero-fee: [sui-facilitator.onrender.com](https://sui-facilitator.onrender.com)).
+Tony Jagodka ([@DrVelvetFog](https://github.com/DrVelvetFog)) — also maintainer of [sui-x402](https://github.com/DrVelvetFog/sui-x402), a non-EVM x402 facilitator on Sui mainnet (non-custodial, zero-fee: [sui-facilitator.onrender.com](https://sui-facilitator.onrender.com)).
 
 MIT licensed.

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>litvm-x402 — the first x402 payment on Litecoin</title>
+<meta name="description" content="An x402 machine payment settled on LitVM LiteForge, Litecoin's EVM testnet — provably the first through the canonical x402 contracts on a Litecoin chain. Proof, contracts, and a reproducible demo.">
+<meta property="og:title" content="litvm-x402 — the first x402 payment on Litecoin">
+<meta property="og:description" content="x402 machine payments on LitVM LiteForge (Litecoin's EVM testnet). Live on-chain proof + reproducible demo.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#0a0c10; --bg2:#0f131a; --card:#12171f; --line:#1e2530;
+    --ink:#e8ecf2; --muted:#93a0b2; --faint:#67748a;
+    --ltc:#a6d0ff; --accent:#4f8cff; --accent2:#38e0c8; --good:#3ad29f;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:radial-gradient(1200px 600px at 50% -10%,#141b28 0,var(--bg) 60%);
+    color:var(--ink);font-family:var(--sans);line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
+  code,.mono{font-family:var(--mono);font-size:.86em}
+  .hash{word-break:break-all}
+
+  header{padding:64px 0 40px;text-align:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.04em;
+    color:var(--muted);border:1px solid var(--line);background:var(--bg2);
+    padding:6px 12px;border-radius:999px;text-transform:uppercase}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px rgba(58,210,159,.15)}
+  h1{font-size:clamp(30px,6vw,48px);line-height:1.1;margin:22px 0 10px;letter-spacing:-.02em}
+  h1 .grad{background:linear-gradient(90deg,var(--ltc),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:clamp(15px,2.4vw,18px);max-width:640px;margin:0 auto}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;
+    font-weight:600;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+  .btn:hover{border-color:#2c3444;text-decoration:none;transform:translateY(-1px)}
+  .btn.primary{background:linear-gradient(180deg,var(--accent),#3a6fd8);border-color:transparent;color:#fff}
+  .btn.primary:hover{filter:brightness(1.06)}
+
+  section{padding:34px 0;border-top:1px solid var(--line)}
+  .kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:0 0 14px}
+  h2{font-size:22px;margin:0 0 6px;letter-spacing:-.01em}
+  .lead{color:var(--muted);margin:0 0 22px}
+
+  /* flow */
+  .flow{display:grid;gap:12px}
+  .step{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .num{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-weight:700;
+    font-family:var(--mono);background:var(--bg2);border:1px solid var(--line);color:var(--accent2)}
+  .step h3{margin:2px 0 3px;font-size:15px}
+  .step p{margin:0;color:var(--muted);font-size:14px}
+  .tag{display:inline-block;font-family:var(--mono);font-size:12px;color:var(--ltc);
+    background:rgba(79,140,255,.08);border:1px solid rgba(79,140,255,.2);border-radius:6px;padding:1px 7px;margin-left:2px}
+
+  /* proof card */
+  .proof{background:linear-gradient(180deg,#101722,#0d1219);border:1px solid var(--line);
+    border-radius:14px;padding:22px;display:grid;gap:16px}
+  .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+  .row .k{color:var(--faint);font-size:13px}
+  .row .v{font-family:var(--mono);font-size:13px;text-align:right}
+  .txbox{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .txbox .lbl{font-size:12px;color:var(--faint);margin-bottom:6px}
+  .badge-first{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--good);
+    background:rgba(58,210,159,.07);border:1px solid rgba(58,210,159,.22);border-radius:8px;padding:8px 12px}
+
+  /* table */
+  .tbl{width:100%;border-collapse:collapse;font-size:13px}
+  .tbl-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  .tbl th,.tbl td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+  .tbl th{color:var(--faint);font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:var(--bg2)}
+  .tbl td:last-child{font-family:var(--mono);color:var(--muted)}
+  .tbl tr:last-child td{border-bottom:none}
+
+  pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;margin:0}
+  pre code{color:var(--ink);font-size:13px;line-height:1.7}
+  .cmt{color:var(--faint)}
+
+  .scope{display:grid;gap:10px}
+  .scope li{color:var(--muted);font-size:14px}
+  .scope b{color:var(--ink);font-weight:600}
+
+  footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;text-align:center}
+  footer a{color:var(--muted)}
+  .stack{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+  .chip{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="eyebrow"><span class="dot"></span> Live on-chain · LitVM LiteForge testnet</span>
+    <h1>The first <span class="grad">x402 payment</span> on Litecoin</h1>
+    <p class="sub">On July&nbsp;17, 2026 an x402 machine payment settled on LitVM LiteForge (<code>eip155:4441</code>), Litecoin's EVM testnet — provably the first through the canonical x402 contracts on a Litecoin chain.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://liteforge.explorer.caldera.xyz/tx/0x50a0a16d3d6cea1acac757a2e13e01eeab00c8d08aecf16659875c51843a5a9f" target="_blank" rel="noopener">View the settlement ↗</a>
+      <a class="btn" href="https://github.com/DrVelvetFog/litvm-x402" target="_blank" rel="noopener">GitHub repo ↗</a>
+    </div>
+  </header>
+
+  <section>
+    <p class="kicker">The payment flow</p>
+    <h2>How an x402 payment works</h2>
+    <p class="lead">x402 is the HTTP-402 machine-payments standard: a client pays for a resource in one round trip, signing an authorization instead of pre-funding an account. The payer spends <b>zero gas</b> — the facilitator settles on-chain.</p>
+    <div class="flow">
+      <div class="step"><div class="num">1</div><div><h3>Client hits a paid endpoint</h3><p>The server responds <span class="tag">402 Payment Required</span> with the payment requirements (asset, amount, recipient, scheme).</p></div></div>
+      <div class="step"><div class="num">2</div><div><h3>Client signs a payment authorization</h3><p>An off-chain <span class="tag">Permit2</span> signature over the exact transfer — no wallet pop-up per call, no gas spent by the payer.</p></div></div>
+      <div class="step"><div class="num">3</div><div><h3>Client retries with the payment</h3><p>The same request, now carrying an <span class="tag">X-PAYMENT</span> header with the signed authorization.</p></div></div>
+      <div class="step"><div class="num">4</div><div><h3>Facilitator settles on-chain</h3><p><code>x402ExactPermit2Proxy.settle()</code> executes the transfer on LiteForge; the facilitator pays settlement gas in zkLTC.</p></div></div>
+      <div class="step"><div class="num">5</div><div><h3>Server serves the resource</h3><p>A <span class="tag">200 OK</span> with the paid content, plus the on-chain settlement transaction as the receipt.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">The proof</p>
+    <h2>One settlement, verifiable on-chain</h2>
+    <p class="lead">Not just a search claim: the canonical x402 proxy contracts did not exist on LiteForge before this deployment, and the proxy's transaction history <em>begins</em> with this settlement.</p>
+    <div class="proof">
+      <div class="txbox">
+        <div class="lbl">Settlement transaction</div>
+        <a class="hash mono" href="https://liteforge.explorer.caldera.xyz/tx/0x50a0a16d3d6cea1acac757a2e13e01eeab00c8d08aecf16659875c51843a5a9f" target="_blank" rel="noopener">0x50a0a16d3d6cea1acac757a2e13e01eeab00c8d08aecf16659875c51843a5a9f</a>
+      </div>
+      <div class="row"><span class="k">Block</span><span class="v">30,502,631</span></div>
+      <div class="row"><span class="k">Method</span><span class="v">x402ExactPermit2Proxy.settle()</span></div>
+      <div class="row"><span class="k">Scheme</span><span class="v">exact · Permit2 asset transfer</span></div>
+      <div class="row"><span class="k">Chain</span><span class="v">LitVM LiteForge · eip155:4441</span></div>
+      <span class="badge-first">✦ Provably first through the canonical x402 contracts on a Litecoin chain</span>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">Deployed contracts</p>
+    <h2>Canonical CREATE2 addresses on LiteForge</h2>
+    <p class="lead">The proxies were deployed unmodified from the x402 repo via its deterministic CREATE2 script, so they sit at the same addresses they occupy on every other EVM chain. The Permit2 path works for <b>any</b> ERC-20 — no EIP-3009 stablecoin required, which is what makes x402 viable on a chain without native USDC.</p>
+    <div class="tbl-scroll">
+      <table class="tbl">
+        <thead><tr><th>Contract</th><th>Address</th></tr></thead>
+        <tbody>
+          <tr><td>x402ExactPermit2Proxy</td><td><a href="https://liteforge.explorer.caldera.xyz/address/0x402085c248EeA27D92E8b30b2C58ed07f9E20001" target="_blank" rel="noopener">0x402085c248EeA27D92E8b30b2C58ed07f9E20001</a></td></tr>
+          <tr><td>x402UptoPermit2Proxy</td><td><a href="https://liteforge.explorer.caldera.xyz/address/0x402015c795ecb48A360bDC6e35a2EaEb313a0002" target="_blank" rel="noopener">0x402015c795ecb48A360bDC6e35a2EaEb313a0002</a></td></tr>
+          <tr><td>Permit2 (Uniswap canonical)</td><td>0x000000000022D473030F116dDEE9F6B43aC78BA3</td></tr>
+          <tr><td>MockGenericERC20 (test asset)</td><td><a href="https://liteforge.explorer.caldera.xyz/address/0x5366AFc92e84747132E88F2f88e9DfcD364117C0" target="_blank" rel="noopener">0x5366AFc92e84747132E88F2f88e9DfcD364117C0</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">Run it yourself</p>
+    <h2>Reproducible in three commands</h2>
+    <p class="lead">The <code>demo/</code> harness (~250 lines of <a href="https://viem.sh" target="_blank" rel="noopener">viem</a>) speaks the x402 v2 wire shapes end to end.</p>
+    <pre><code>npm install --prefix demo
+node demo/setup.mjs    <span class="cmt"># payer + merchant wallets, token mint, Permit2 approval</span>
+node demo/server.mjs   <span class="cmt"># x402-gated endpoint + facilitator on :4021</span>
+node demo/client.mjs   <span class="cmt"># 402 → sign → X-PAYMENT → 200 + on-chain settlement</span></code></pre>
+    <p class="lead" style="margin-top:16px">Full transaction-level detail in <a href="https://github.com/DrVelvetFog/litvm-x402/blob/main/PROOF.md" target="_blank" rel="noopener">PROOF.md</a>.</p>
+  </section>
+
+  <section>
+    <p class="kicker">Honest scope</p>
+    <h2>What this does and doesn't claim</h2>
+    <ul class="scope">
+      <li><b>Protocol compatibility, demonstrated.</b> The production path is registering LitVM's chain id in a standard EVM x402 facilitator — a configuration change, not a protocol change. The demo harness is not the full x402 SDK/facilitator stack.</li>
+      <li><b>Testnet only.</b> LitVM mainnet is not live. The payment asset is a mock ERC-20 (LiteForge has no stablecoins today).</li>
+      <li><b>No traction claims.</b> This page makes no claim about LitVM usage or security — it demonstrates that x402 works on a Litecoin chain, nothing more.</li>
+    </ul>
+  </section>
+
+  <footer>
+    Built by <a href="https://github.com/DrVelvetFog" target="_blank" rel="noopener">Tony Jagodka</a> · UIG Studios — also maintainer of <a href="https://github.com/DrVelvetFog/sui-x402" target="_blank" rel="noopener">sui-x402</a>, a non-EVM x402 facilitator on Sui mainnet (non-custodial, zero-fee).
+    <div class="stack">
+      <span class="chip">x402 v2</span>
+      <span class="chip">Permit2 exact scheme</span>
+      <span class="chip">LiteForge eip155:4441</span>
+      <span class="chip">MIT</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
