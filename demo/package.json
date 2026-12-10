@@ -5,6 +5,6 @@
   "description": "First x402 payment on Litecoin (LitVM LiteForge testnet) — Permit2 exact scheme proof",
   "type": "module",
   "dependencies": {
-    "viem": "^2.55.2"
+    "viem": "^2.58.10"
   }
 }
