@@ -7,15 +7,15 @@ export const liteforge = defineChain({
   id: 4441,
   name: "LitVM LiteForge Testnet",
   nativeCurrency: { name: "zkLTC", symbol: "zkLTC", decimals: 18 },
-  rpcUrls: { default: { http: ["https://liteforge.rpc.caldera.xyz/http"] } },
-  blockExplorers: { default: { name: "Blockscout", url: "https://liteforge.explorer.caldera.xyz" } },
+  rpcUrls: { default: { http: ["https://rpc.testnet.liteforge.zeeve.net/"] } },
+  blockExplorers: { default: { name: "Blockscout", url: "https://explorer.testnet.liteforge.zeeve.net" } },
 });
 
 export const PERMIT2 = "0x000000000022D473030F116dDEE9F6B43aC78BA3";
 export const EXACT_PROXY = "0x402085c248EeA27D92E8b30b2C58ed07f9E20001"; // x402ExactPermit2Proxy (canonical)
 export const TOKEN = "0x5366AFc92e84747132E88F2f88e9DfcD364117C0"; // MockGenericERC20
 export const NETWORK = "eip155:4441";
-export const EXPLORER = "https://liteforge.explorer.caldera.xyz";
+export const EXPLORER = "https://explorer.testnet.liteforge.zeeve.net";
 
 export const erc20Abi = parseAbi([
   "function mint(address to, uint256 amount)",

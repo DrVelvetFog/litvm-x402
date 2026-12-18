@@ -7,7 +7,7 @@
 ## The settlement transaction
 
 **`0x50a0a16d3d6cea1acac757a2e13e01eeab00c8d08aecf16659875c51843a5a9f`**
-https://liteforge.explorer.caldera.xyz/tx/0x50a0a16d3d6cea1acac757a2e13e01eeab00c8d08aecf16659875c51843a5a9f
+https://explorer.testnet.liteforge.zeeve.net/tx/0x50a0a16d3d6cea1acac757a2e13e01eeab00c8d08aecf16659875c51843a5a9f
 Block 30,502,631 · status success · `x402ExactPermit2Proxy.settle()` · 1 TEST transferred payer→merchant
 
 ## What was deployed (all CREATE2, canonical cross-chain addresses)

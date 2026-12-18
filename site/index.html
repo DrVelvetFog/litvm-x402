@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>litvm-x402 — the first x402 payment on Litecoin</title>
+<title>litvm-x402 — x402 payments on Litecoin's EVM chain</title>
 <meta name="description" content="An x402 machine payment settled on LitVM LiteForge, Litecoin's EVM testnet — provably the first through the canonical x402 contracts on a Litecoin chain. Proof, contracts, and a reproducible demo.">
-<meta property="og:title" content="litvm-x402 — the first x402 payment on Litecoin">
+<meta property="og:title" content="litvm-x402 — x402 payments on Litecoin's EVM chain">
+<meta property="og:url" content="https://uigstudios.com/litvm-x402/">
+<link rel="canonical" href="https://uigstudios.com/litvm-x402/">
+<link rel="icon" type="image/png" href="https://uigstudios.com/assets/uig-avatar-512.png">
 <meta property="og:description" content="x402 machine payments on LitVM LiteForge (Litecoin's EVM testnet). Live on-chain proof + reproducible demo.">
 <meta property="og:type" content="website">
 <style>
@@ -97,11 +100,11 @@
 <div class="wrap">
 
   <header>
-    <span class="eyebrow"><span class="dot"></span> Live on-chain · LitVM LiteForge testnet</span>
-    <h1>The first <span class="grad">x402 payment</span> on Litecoin</h1>
-    <p class="sub">On July&nbsp;17, 2026 an x402 machine payment settled on LitVM LiteForge (<code>eip155:4441</code>), Litecoin's EVM testnet — provably the first through the canonical x402 contracts on a Litecoin chain.</p>
+    <a class="eyebrow" href="https://uigstudios.com/agents.html">← UIG Studios · payments and identity for AI agents</a>
+    <h1>The first <span class="grad">x402 payment</span> through the canonical contracts on a Litecoin chain</h1>
+    <p class="sub">On July&nbsp;17, 2026 an x402 machine payment settled on LitVM LiteForge (<code>eip155:4441</code>), Litecoin's EVM testnet. The x402 payment contract's history on that chain begins with it.</p>
     <div class="cta">
-      <a class="btn primary" href="https://liteforge.explorer.caldera.xyz/tx/0x50a0a16d3d6cea1acac757a2e13e01eeab00c8d08aecf16659875c51843a5a9f" target="_blank" rel="noopener">View the settlement ↗</a>
+      <a class="btn primary" href="https://explorer.testnet.liteforge.zeeve.net/tx/0x50a0a16d3d6cea1acac757a2e13e01eeab00c8d08aecf16659875c51843a5a9f" target="_blank" rel="noopener">View the settlement ↗</a>
       <a class="btn" href="https://github.com/DrVelvetFog/litvm-x402" target="_blank" rel="noopener">GitHub repo ↗</a>
     </div>
   </header>
@@ -113,7 +116,7 @@
     <div class="flow">
       <div class="step"><div class="num">1</div><div><h3>Client hits a paid endpoint</h3><p>The server responds <span class="tag">402 Payment Required</span> with the payment requirements (asset, amount, recipient, scheme).</p></div></div>
       <div class="step"><div class="num">2</div><div><h3>Client signs a payment authorization</h3><p>An off-chain <span class="tag">Permit2</span> signature over the exact transfer — no wallet pop-up per call, no gas spent by the payer.</p></div></div>
-      <div class="step"><div class="num">3</div><div><h3>Client retries with the payment</h3><p>The same request, now carrying an <span class="tag">X-PAYMENT</span> header with the signed authorization.</p></div></div>
+      <div class="step"><div class="num">3</div><div><h3>Client retries with the payment</h3><p>The same request, now carrying the signed authorization in a payment header (<span class="tag">X-PAYMENT</span> in this demo; the x402 v2 spec names it <span class="tag">PAYMENT-SIGNATURE</span>).</p></div></div>
       <div class="step"><div class="num">4</div><div><h3>Facilitator settles on-chain</h3><p><code>x402ExactPermit2Proxy.settle()</code> executes the transfer on LiteForge; the facilitator pays settlement gas in zkLTC.</p></div></div>
       <div class="step"><div class="num">5</div><div><h3>Server serves the resource</h3><p>A <span class="tag">200 OK</span> with the paid content, plus the on-chain settlement transaction as the receipt.</p></div></div>
     </div>
@@ -126,7 +129,7 @@
     <div class="proof">
       <div class="txbox">
         <div class="lbl">Settlement transaction</div>
-        <a class="hash mono" href="https://liteforge.explorer.caldera.xyz/tx/0x50a0a16d3d6cea1acac757a2e13e01eeab00c8d08aecf16659875c51843a5a9f" target="_blank" rel="noopener">0x50a0a16d3d6cea1acac757a2e13e01eeab00c8d08aecf16659875c51843a5a9f</a>
+        <a class="hash mono" href="https://explorer.testnet.liteforge.zeeve.net/tx/0x50a0a16d3d6cea1acac757a2e13e01eeab00c8d08aecf16659875c51843a5a9f" target="_blank" rel="noopener">0x50a0a16d3d6cea1acac757a2e13e01eeab00c8d08aecf16659875c51843a5a9f</a>
       </div>
       <div class="row"><span class="k">Block</span><span class="v">30,502,631</span></div>
       <div class="row"><span class="k">Method</span><span class="v">x402ExactPermit2Proxy.settle()</span></div>
@@ -144,10 +147,10 @@
       <table class="tbl">
         <thead><tr><th>Contract</th><th>Address</th></tr></thead>
         <tbody>
-          <tr><td>x402ExactPermit2Proxy</td><td><a href="https://liteforge.explorer.caldera.xyz/address/0x402085c248EeA27D92E8b30b2C58ed07f9E20001" target="_blank" rel="noopener">0x402085c248EeA27D92E8b30b2C58ed07f9E20001</a></td></tr>
-          <tr><td>x402UptoPermit2Proxy</td><td><a href="https://liteforge.explorer.caldera.xyz/address/0x402015c795ecb48A360bDC6e35a2EaEb313a0002" target="_blank" rel="noopener">0x402015c795ecb48A360bDC6e35a2EaEb313a0002</a></td></tr>
+          <tr><td>x402ExactPermit2Proxy</td><td><a href="https://explorer.testnet.liteforge.zeeve.net/address/0x402085c248EeA27D92E8b30b2C58ed07f9E20001" target="_blank" rel="noopener">0x402085c248EeA27D92E8b30b2C58ed07f9E20001</a></td></tr>
+          <tr><td>x402UptoPermit2Proxy</td><td><a href="https://explorer.testnet.liteforge.zeeve.net/address/0x402015c795ecb48A360bDC6e35a2EaEb313a0002" target="_blank" rel="noopener">0x402015c795ecb48A360bDC6e35a2EaEb313a0002</a></td></tr>
           <tr><td>Permit2 (Uniswap canonical)</td><td>0x000000000022D473030F116dDEE9F6B43aC78BA3</td></tr>
-          <tr><td>MockGenericERC20 (test asset)</td><td><a href="https://liteforge.explorer.caldera.xyz/address/0x5366AFc92e84747132E88F2f88e9DfcD364117C0" target="_blank" rel="noopener">0x5366AFc92e84747132E88F2f88e9DfcD364117C0</a></td></tr>
+          <tr><td>MockGenericERC20 (test asset)</td><td><a href="https://explorer.testnet.liteforge.zeeve.net/address/0x5366AFc92e84747132E88F2f88e9DfcD364117C0" target="_blank" rel="noopener">0x5366AFc92e84747132E88F2f88e9DfcD364117C0</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -156,7 +159,7 @@
   <section>
     <p class="kicker">Run it yourself</p>
     <h2>Reproducible in three commands</h2>
-    <p class="lead">The <code>demo/</code> harness (~250 lines of <a href="https://viem.sh" target="_blank" rel="noopener">viem</a>) speaks the x402 v2 wire shapes end to end.</p>
+    <p class="lead">The <code>demo/</code> harness (~250 lines of <a href="https://viem.sh" target="_blank" rel="noopener">viem</a>) sends x402 v2 payment payloads end to end. For transport it uses the older <code>X-PAYMENT</code> header names, not v2's <code>PAYMENT-SIGNATURE</code> / <code>PAYMENT-RESPONSE</code>.</p>
     <pre><code>npm install --prefix demo
 node demo/setup.mjs    <span class="cmt"># payer + merchant wallets, token mint, Permit2 approval</span>
 node demo/server.mjs   <span class="cmt"># x402-gated endpoint + facilitator on :4021</span>
@@ -169,15 +172,16 @@ node demo/client.mjs   <span class="cmt"># 402 → sign → X-PAYMENT → 200 + 
     <h2>What this does and doesn't claim</h2>
     <ul class="scope">
       <li><b>Protocol compatibility, demonstrated.</b> The production path is registering LitVM's chain id in a standard EVM x402 facilitator — a configuration change, not a protocol change. The demo harness is not the full x402 SDK/facilitator stack.</li>
-      <li><b>Testnet only.</b> LitVM mainnet is not live. The payment asset is a mock ERC-20 (LiteForge has no stablecoins today).</li>
+      <li><b>Testnet only.</b> LitVM mainnet is not live (December 2026). The payment asset is a mock ERC-20 (LiteForge has no stablecoins today).</li>
+      <li><b>Same chain, new host.</b> LiteForge moved from Caldera to Zeeve on 11 November 2026, keeping chain id 4441 and its history. The settlement and contracts above are unchanged; the links point to the Zeeve explorer.</li>
       <li><b>No traction claims.</b> This page makes no claim about LitVM usage or security — it demonstrates that x402 works on a Litecoin chain, nothing more.</li>
     </ul>
   </section>
 
   <footer>
-    Built by <a href="https://github.com/DrVelvetFog" target="_blank" rel="noopener">Tony Jagodka</a> · UIG Studios — also maintainer of <a href="https://github.com/DrVelvetFog/sui-x402" target="_blank" rel="noopener">sui-x402</a>, a non-EVM x402 facilitator on Sui mainnet (non-custodial, zero-fee).
+    Built by <a href="https://github.com/DrVelvetFog" target="_blank" rel="noopener">Tony Jagodka</a> · UIG Studios — also maintainer of <a href="https://uigstudios.com/x402-sui-stack/" target="_blank" rel="noopener">sui-x402</a>, a non-EVM x402 facilitator on Sui mainnet (non-custodial, zero-fee).
     <div class="stack">
-      <span class="chip">x402 v2</span>
+      <span class="chip">x402 v2 payloads</span>
       <span class="chip">Permit2 exact scheme</span>
       <span class="chip">LiteForge eip155:4441</span>
       <span class="chip">MIT</span>
